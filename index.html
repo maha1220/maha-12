@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maha | BCA Student Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cyber-cyan: #00f2ff;
+            --cyber-purple: #bc13fe;
+            --soft-bg: #0a0a0c;
+        }
+
+        body {
+            background-color: var(--soft-bg);
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .cyber-gradient-text {
+            background: linear-gradient(90deg, var(--cyber-cyan), var(--cyber-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cyber-border {
+            position: relative;
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .cyber-border:hover {
+            border-color: var(--cyber-cyan);
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+        }
+
+        .glow-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--cyber-cyan);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 10px var(--cyber-cyan);
+            margin-right: 8px;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .grid-bg {
+            background-image: linear-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .cursor-glow {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 242, 255, 0.1) 0%, transparent 70%);
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+<body class="grid-bg">
+    <div id="cursor-glow" class="cursor-glow"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-panel border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold font-display tracking-tighter">
+                MAHA<span class="text-[var(--cyber-cyan)]">.</span>
+            </a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-widest">
+                <a href="#about" class="hover:text-[var(--cyber-cyan)] transition-colors">About</a>
+                <a href="#skills" class="hover:text-[var(--cyber-cyan)] transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-[var(--cyber-cyan)] transition-colors">Projects</a>
+                <a href="#contact" class="hover:text-[var(--cyber-cyan)] transition-colors">Contact</a>
+            </div>
+            <button class="md:hidden text-white" id="menu-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center pt-20 px-6 relative overflow-hidden">
+        <div class="absolute top-1/4 -left-20 w-64 h-64 bg-[var(--cyber-cyan)]/10 rounded-full blur-[100px] floating"></div>
+        <div class="absolute bottom-1/4 -right-20 w-64 h-64 bg-[var(--cyber-purple)]/10 rounded-full blur-[100px] floating" style="animation-delay: -3s"></div>
+        
+        <div class="max-w-4xl text-center z-10">
+            <div class="inline-flex items-center px-3 py-1 rounded-full border border-[var(--cyber-cyan)]/30 bg-[var(--cyber-cyan)]/5 text-[var(--cyber-cyan)] text-xs font-bold uppercase tracking-widest mb-6">
+                <span class="glow-dot"></span> Available for Opportunities
+            </div>
+            <h1 class="text-6xl md:text-8xl font-bold mb-6 tracking-tighter leading-none">
+                I'm <span class="cyber-gradient-text">Maha</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-400 font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+                A passionate <span class="text-white font-medium">BCA Student</span> blending technical precision with creative design to build the future of the web.
+            </p>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                <a href="#contact" class="px-8 py-4 bg-[var(--cyber-cyan)] text-black font-bold rounded-sm hover:bg-white transition-all transform hover:-translate-y-1 shadow-[0_0_20px_rgba(0,242,255,0.4)]">
+                    GET IN TOUCH
+                </a>
+                <a href="#projects" class="px-8 py-4 border border-white/20 font-bold rounded-sm hover:bg-white/5 transition-all">
+                    VIEW PROJECTS
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative">
+                <div class="aspect-square rounded-2xl overflow-hidden cyber-border">
+                    <img src="https://picsum.photos/seed/maha/800/800" alt="Maha" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" referrerPolicy="no-referrer">
+                </div>
+                <div class="absolute -bottom-6 -right-6 w-32 h-32 glass-panel border border-[var(--cyber-cyan)]/30 rounded-xl flex items-center justify-center text-center p-4">
+                    <div class="text-xs font-bold tracking-tighter">
+                        <div class="text-2xl text-[var(--cyber-cyan)]">BCA</div>
+                        STUDENT
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h2 class="text-4xl font-bold mb-8 font-display">THE <span class="text-[var(--cyber-cyan)]">JOURNEY</span></h2>
+                <p class="text-slate-400 text-lg leading-relaxed mb-6">
+                    Currently pursuing my Bachelor of Computer Applications (BCA), I am deeply immersed in the world of software development and system architecture. My approach is rooted in the "Cyber-Soft" philosophy: high-performance technical execution wrapped in a user-centric, elegant interface.
+                </p>
+                <p class="text-slate-400 text-lg leading-relaxed">
+                    I specialize in modern web technologies, constantly exploring new frameworks and methodologies to stay at the cutting edge of the industry.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 px-6 bg-white/[0.02]">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-16 text-center font-display">TECHNICAL <span class="text-[var(--cyber-purple)]">ARSENAL</span></h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="glass-panel p-8 rounded-xl cyber-border text-center">
+                    <div class="text-[var(--cyber-cyan)] mb-4 flex justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    </div>
+                    <h3 class="font-bold mb-2">Frontend</h3>
+                    <p class="text-xs text-slate-500">HTML5, CSS3, JS, React</p>
+                </div>
+                <div class="glass-panel p-8 rounded-xl cyber-border text-center">
+                    <div class="text-[var(--cyber-purple)] mb-4 flex justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                    </div>
+                    <h3 class="font-bold mb-2">Backend</h3>
+                    <p class="text-xs text-slate-500">Node.js, Python, SQL</p>
+                </div>
+                <div class="glass-panel p-8 rounded-xl cyber-border text-center">
+                    <div class="text-[var(--cyber-cyan)] mb-4 flex justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                    </div>
+                    <h3 class="font-bold mb-2">UI/UX</h3>
+                    <p class="text-xs text-slate-500">Figma, Adobe XD, Tailwind</p>
+                </div>
+                <div class="glass-panel p-8 rounded-xl cyber-border text-center">
+                    <div class="text-[var(--cyber-purple)] mb-4 flex justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="22" y1="12" x2="18" y2="12"></line><line x1="6" y1="12" x2="2" y2="12"></line><line x1="12" y1="6" x2="12" y2="2"></line><line x1="12" y1="22" x2="12" y2="18"></line></svg>
+                    </div>
+                    <h3 class="font-bold mb-2">DevOps</h3>
+                    <p class="text-xs text-slate-500">Git, Docker, Vercel</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6 max-w-6xl mx-auto">
+        <h2 class="text-4xl font-bold mb-16 font-display">SELECTED <span class="text-[var(--cyber-cyan)]">WORKS</span></h2>
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Project 1 -->
+            <div class="group relative overflow-hidden rounded-2xl glass-panel cyber-border">
+                <div class="aspect-video overflow-hidden">
+                    <img src="https://picsum.photos/seed/project1/800/450" alt="Project 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" referrerPolicy="no-referrer">
+                </div>
+                <div class="p-8">
+                    <div class="text-[var(--cyber-cyan)] text-xs font-bold mb-2 tracking-widest">WEB APPLICATION</div>
+                    <h3 class="text-2xl font-bold mb-4">Neural Interface Dashboard</h3>
+                    <p class="text-slate-400 mb-6">A high-performance data visualization platform for monitoring real-time server metrics.</p>
+                    <div class="flex space-x-4">
+                        <span class="text-xs font-mono text-white/40">#React</span>
+                        <span class="text-xs font-mono text-white/40">#D3.js</span>
+                        <span class="text-xs font-mono text-white/40">#Tailwind</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Project 2 -->
+            <div class="group relative overflow-hidden rounded-2xl glass-panel cyber-border">
+                <div class="aspect-video overflow-hidden">
+                    <img src="https://picsum.photos/seed/project2/800/450" alt="Project 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" referrerPolicy="no-referrer">
+                </div>
+                <div class="p-8">
+                    <div class="text-[var(--cyber-purple)] text-xs font-bold mb-2 tracking-widest">MOBILE DESIGN</div>
+                    <h3 class="text-2xl font-bold mb-4">Cyber-Soft Wallet</h3>
+                    <p class="text-slate-400 mb-6">A secure, minimalist cryptocurrency wallet focused on accessibility and soft aesthetics.</p>
+                    <div class="flex space-x-4">
+                        <span class="text-xs font-mono text-white/40">#Figma</span>
+                        <span class="text-xs font-mono text-white/40">#SwiftUI</span>
+                        <span class="text-xs font-mono text-white/40">#Firebase</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 relative">
+        <div class="max-w-4xl mx-auto glass-panel p-12 rounded-3xl border border-[var(--cyber-cyan)]/20 text-center">
+            <h2 class="text-5xl font-bold mb-8 font-display">LET'S <span class="cyber-gradient-text">CONNECT</span></h2>
+            <p class="text-xl text-slate-400 mb-12 max-w-xl mx-auto">
+                Currently looking for internships and collaborative projects. If you have a vision, let's build it together.
+            </p>
+            <a href="mailto:maha@gmail.com" class="text-3xl md:text-5xl font-bold hover:text-[var(--cyber-cyan)] transition-colors break-all">
+                maha@gmail.com
+            </a>
+            <div class="mt-16 flex justify-center space-x-8">
+                <a href="#" class="text-slate-500 hover:text-white transition-colors">LINKEDIN</a>
+                <a href="#" class="text-slate-500 hover:text-white transition-colors">GITHUB</a>
+                <a href="#" class="text-slate-500 hover:text-white transition-colors">TWITTER</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-white/5 text-center text-slate-600 text-sm">
+        <p>&copy; 2026 MAHA. ALL RIGHTS RESERVED. DESIGNED WITH CYBER-SOFT AESTHETICS.</p>
+    </footer>
+
+    <script>
+        // Cursor Glow Effect
+        const glow = document.getElementById('cursor-glow');
+        document.addEventListener('mousemove', (e) => {
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+
+        // Mobile Menu Toggle (Simple)
+        const menuBtn = document.getElementById('menu-btn');
+        menuBtn.addEventListener('click', () => {
+            alert('Navigation menu for mobile would expand here.');
+        });
+
+        // Scroll Reveal Animation (Simple)
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'all 0.8s ease-out';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
+
